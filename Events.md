@@ -54,3 +54,15 @@ The `typing` event is fired when a user starts typing something in a channel.
 * `event.user`: The user that started typing.
 * `event.channel`: The channel in which the user started typing.
 * `event.timestamp`: When the user started typing.
+
+## presence
+The `presence` event is fired when a presence update is received (a user goes online, idle, or offline).
+
+### Attributes
+* `:from` takes a `String` (username), `Fixnum` (user ID) or `User` and checks whether the specified user was the one whose presence status was updated.
+* `:status` takes a `String` or `Symbol` and checks whether the given status was the type of update that happened. Possible values are `:online`, `:idle` or `:offline` (or the string equivalents).
+
+### `PresenceEvent`
+* `event.user`: The user whose presence status was updated.
+* `event.server`: The server where the presence update happened.
+* `event.status`: The type of presence update that happened (`:online`, `:idle` or `:offline`).
