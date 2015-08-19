@@ -14,3 +14,18 @@ discordrb uses four classes to represent Discord users, channels, messages and s
 * `channel.type`: Whether this channel is a text or a voice channel. Since discordrb only interacts with text channels, this will always be `"text"`.
 * `channel.id`: The ID Discord uses to uniquely identify the channel.
 * `channel.send_message(message)` (aliases: `send`, `message`): Sends a message to this channel.
+
+## `Message`
+* `message.content` (aliases: `text`): The message's content as a string.
+* `message.author` (aliases: `user`): The `User` that sent this message.
+* `message.channel`: The channel where this message was sent.
+* `message.timestamp`: When this message was sent.
+* `message.id`: The ID Discord uses to uniquely identify this message.
+* `message.mentions`: An array of `User`s mentioned in this message.
+
+## `Server`
+* `server.region`: Where this server is located.
+* `server.name`: This server's name.
+* `server.owner_id`: The user ID of the server owner.
+* `server.id`: The ID Discord uses to uniquely identify this server.
+* `server.members`: An array of `User`s on this server.
