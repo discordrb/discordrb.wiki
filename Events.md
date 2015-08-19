@@ -40,3 +40,17 @@ The `ready` event is fired after the bot successfully connected to Discord. It h
 
 ## disconnected
 The `disconnected` event is fired after the bot was disconnected from Discord. Like `ready`, it has no attributes or fields.
+
+## typing
+The `typing` event is fired when a user starts typing something in a channel.
+
+### Attributes
+* `:in` takes a `String` (channel name), `Fixnum` (channel ID) or `Channel` and checks whether the user started typing in the given channel.
+* `:from` takes a `String` (username), `Fixnum` (user ID) or `User` and checks whether the specified user was the one that started typing.
+* `:before` takes a `Time` and checks whether the user started typing before the given time.
+* `:after` takes a `Time` and checks whether the user started typing after the given time.
+
+### `TypingEvent`
+* `event.user`: The user that started typing.
+* `event.channel`: The channel in which the user started typing.
+* `event.timestamp`: When the user started typing.
