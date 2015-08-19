@@ -34,3 +34,9 @@ The `message` event is fired when the bot receives a text message on any channel
 * `event.content` (aliases: `text`): The message's contents.
 * `event.timestamp`: When the message was sent.
 * `event.send_message(String)` (aliases: `send`, `message`, `respond`): Send a return message to the channel.
+
+## ready
+The `ready` event is fired after the bot successfully connected to Discord. It has no attributes or fields.
+
+## disconnected
+The `disconnected` event is fired after the bot was disconnected from Discord. Like `ready`, it has no attributes or fields.
