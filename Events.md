@@ -100,3 +100,6 @@ The `presence` event is fired when a presence update is received (a user goes on
 * `event.user`: The user whose presence status was updated.
 * `event.server`: The server where the presence update happened.
 * `event.status`: The type of presence update that happened (`:online`, `:idle` or `:offline`).
+
+## mention
+The `mention` event is fired when the bot is mentioned in a message. The attributes and event fields are the same as `message`.
