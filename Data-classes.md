@@ -6,10 +6,14 @@ discordrb uses four classes to represent Discord users, channels, messages and s
 * `user.username` (aliases: `name`): The user's username.
 * `user.id`: The ID Discord uses to uniquely identify the user.
 * `user.discriminator`: Another internal attribute used by Discord. I'm not sure what exactly it's for, but if you need it, here it is!
+* `user.mention`: A string that, when inserted into a message, will mention the user on Discord.
+* `user.pm`: The private message channel with this user as the recipient.
+* `user.pm(message)`: Sends a message to this user's PM channel.
 
 ## `Channel`
 * `channel.name`: The channel's name.
-* `channel.server`: The server the channel is on.
+* `channel.server`: The server the channel is on. `nil` if this is a private message channel.
+* `channel.recipient`: The recipient user of this private message channel. `nil` if this is *not* a private message channel.
 * `channel.is_private`: Whether or not the channel is a private message channel.
 * `channel.type`: Whether this channel is a text or a voice channel. Since discordrb only interacts with text channels, this will always be `"text"`.
 * `channel.id`: The ID Discord uses to uniquely identify the channel.
