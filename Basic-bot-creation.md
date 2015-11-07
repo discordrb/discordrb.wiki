@@ -28,10 +28,29 @@ Events and filter attributes are explained in more detail [here](Events).
 
 ## Running your bot
 
-It could not be any easier:
-
 ```ruby
 bot.run
+```
+
+Note that `bot.run` runs synchronously by default, blocking all further execution. If you need to do stuff after starting the bot (such as listening to external events) run `bot.run` asynchronously using the `:async` parameter:
+
+```ruby
+bot.run :async
+
+loop do
+  # looped code goes here:
+  message = ExternalService.last_queued_message
+  bot.send_message(channel_id, message)
+end
+```
+
+If the code you want to execute runs for a finite amount of time, run `bot.sync` afterwards so the script execution doesn't end prematurely:
+
+```ruby
+bot.run :async
+
+bot.send_message(channel_id, 'Bot is now active!')
+bot.sync
 ```
 
 That's it! You made a bot using discordrb.
