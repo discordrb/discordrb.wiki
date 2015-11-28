@@ -52,14 +52,15 @@ end
 ## message
 The `message` event is fired when the bot receives a text message on any channel (private or public).
 ### Attributes
-* `:starting_with` takes a `String` and checks whether the message content starts with the given `String`.
-* `:ending_with` takes a `String` and checks whether the message content ends with the given `String`.
-* `:with_text` takes a `String` and checks whether the message content is equal to the given `String`.
-* `:containing` takes a `String` and checks whether the message content contains the given `String`.
+* `:starting_with` takes a `String` or `Regexp` and checks whether the message content starts with the given `String` or matches the regex at the beginning.
+* `:ending_with` takes a `String` or `Regexp` and checks whether the message content ends with the given `String` or matches the regex at the end.
+* `:with_text` takes a `String` or `Regexp` and checks whether the message content is equal to the given `String` or matches the regex exactly.
+* `:containing` takes a `String` or `Regexp` and checks whether the message content contains the given `String` or matches the regex somewhere.
 * `:in` takes a `String` (channel name), `Fixnum` (channel ID) or `Channel` and checks whether the message was sent in the given channel.
 * `:from` takes a `String` (username), `Fixnum` (user ID) or `User` and checks whether the message was sent by the given user.
 * `:before` takes a `Time` and checks whether the message was sent before the given time.
 * `:after` takes a `Time` and checks whether the message was sent after the given time.
+* `:private` takes a boolean (`true`/`false`) and checks whether the channel in which the message was sent is private.
 
 ### `MessageEvent`
 * `event.message`: The message that was sent.
