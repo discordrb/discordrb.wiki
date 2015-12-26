@@ -1,6 +1,6 @@
 # Data classes
 
-discordrb uses four classes to represent Discord users, channels, messages and servers:
+discordrb uses five classes to represent Discord users, roles, channels, messages and servers:
 
 ## `User`
 * `user.username` (aliases: `name`): The user's username.
