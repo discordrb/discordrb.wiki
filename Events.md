@@ -102,5 +102,17 @@ The `presence` event is fired when a presence update is received (a user goes on
 * `event.server`: The server where the presence update happened.
 * `event.status`: The type of presence update that happened (`:online`, `:idle` or `:offline`).
 
+## playing
+The `playing` event is fired when a user starts or stops playing a game.
+
+### Attributes
+* `:from` takes a `String` (username), `Fixnum` (user ID) or `User` and checks whether the specified user is the one who starts or stops to play the game.
+* `:game` takes a `String` and sees whether the user's game is equal to the specified one.
+
+### `PlayingEvent`
+* `event.user`: The user whose playing status was updated.
+* `event.server`: The server where the playing update happened.
+* `event.game`: The game that is being played, or `nil` if no game is being played (i. e. the user stops playing one).
+
 ## mention
 The `mention` event is fired when the bot is mentioned in a message. The attributes and event fields are the same as `message`.
