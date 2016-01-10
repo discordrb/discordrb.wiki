@@ -14,5 +14,5 @@ Discord requires an authentication **token** for all API calls. It can be obtain
 1. The JSON file is opened and base64 decoded.
 2. The same PBKDF2 SHA256 HMAC hash as before is generated from the password and `verify_salt`. If it doesn't match the stored `password_hash`, then the decryption will be terminated.
 3. The encryption key is generated from the password and the stored `encrypt_salt` using the same method as before.
-4. Decrypt the stored encrypted token using the generated key.
+4. Decrypt the stored encrypted token using the generated key and the stored `iv`.
 5. Check whether the token is correct by making a test API call.
