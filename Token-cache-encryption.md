@@ -4,8 +4,8 @@ Discord requires an authentication **token** for all API calls. It can be obtain
 
 ## Encrypting the token
 1. Two cryptographically random salt values are generated, `verify_salt` and `encrypt_salt`, both 32 bytes long.
-2. Using PBKDF2 (20000 iterations) with a SHA256 digest HMAC and the `verify_salt`, the password is hashed and saved as `password_hash`.
-3. A 256-bit encryption key is generated using PBKDF2 (20000 iterations as well) with a SHA1 HMAC and the `encrypt_salt`.
+2. Using PBKDF2 (300,000 iterations) with a SHA256 digest HMAC and the `verify_salt`, the password is hashed and saved as `password_hash`.
+3. A 256-bit encryption key is generated using PBKDF2 (300,000 iterations as well) with a SHA1 HMAC and the `encrypt_salt`.
 4. A cryptographically random AES-256 IV is generated and saved as `iv`.
 5. The token is encrypted using AES-256 with the encryption key and the `iv`.
 6. The two salts, the `password_hash`, the `iv` and the encrypted token are stored in a JSON file (encoded with base64).
