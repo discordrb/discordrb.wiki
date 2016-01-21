@@ -28,7 +28,7 @@ Like `play_file` it will block until the playback has finished, either by failin
 
 ## Volume
 
-`bot.voice.volume` can be set (only set) to an arbitrary float. The default is 1; 0 is completely silent, 2 is twice as loud as 1 and 0.5 is half as loud as 1. Note that this only applies to future playbacks - there's no way to control the volume of the current playback.
+`bot.voice.volume` can be set (only set) to an arbitrary float. The default is 1; 0 is completely silent, 2 is twice the volume as 1 and 0.5 is half the volume as 1. Note that this only applies to future playbacks - there's no way to control the volume of the current playback.
 
 ## Play time
 
