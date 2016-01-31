@@ -33,3 +33,10 @@ Like `play_file` it will block until the playback has finished, either by failin
 ## Play time
 
 The `bot.voice.stream_time` property returns the approximate current time (in seconds) for which the playback has been running. Due to the network latency adjustments, this isn't guaranteed to be continuous either - if you do two calls in rapid succession and there's a particularly bad network delay, the second call might return a value less than the first.
+
+## Troubleshooting
+
+Here's a number of things to check if you can successfully connect to a voice channel, but no audio plays:
+ 
+ - Does the file/URL you're trying to play actually exist? Try `play_io` instead with an `open` call to test whether that might be the problem.
+ - Old version of ffmpeg: for an unknown reason, old versions of ffmpeg (happened with 0.8.10, possibly later ones) cause playback to exit immediately. Updating it should fix it.
