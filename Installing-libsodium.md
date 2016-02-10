@@ -14,6 +14,17 @@ On Windows, follow these steps:
 2. From the downloaded zip file, extract the `Win32/Release/v120/dynamic/libsodium.dll` file to somewhere.
 3. In your bot script, **before including discordrb**, set the global constant `RBNACL_LIBSODIUM_GEM_LIB_PATH` to the path where you extracted the file:
 
+## Mac
+### Install Homebrew (if you don't already have it)
+```bash
+/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+```
+
+### Install Libsodium
+```bash
+brew install libsodium
+```
+
 ```rb
 ::RBNACL_LIBSODIUM_GEM_LIB_PATH = "E:/libsodium.dll"
 require 'discordrb'
