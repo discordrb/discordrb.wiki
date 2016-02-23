@@ -46,6 +46,35 @@ Attributes are passed as a hash to bot.command, after the name. See the [documen
 
 You can set commands to only be usable by people with a certain permission level. Permission levels are defined by roles or users. Use `bot.set_user_permission(id, level)` or `bot.set_role_permission(id, level)` to set the permission level for a certain user or role. If multiple levels are available for one user (e.g. if they are in a role for which a level has been defined, but a level has also been defined for them specifically) the highest will be used.
 
+## Rate limiting
+
+You can easily make commands only be usable every N seconds, or only K times every M seconds, using built-in rate limiting functionality. First, define a [Bucket](http://www.rubydoc.info/gems/discordrb/Discordrb/Commands/Bucket) using the [bucket](http://www.rubydoc.info/gems/discordrb/Discordrb%2FCommands%2FRateLimiter%3Abucket) method:
+
+```rb
+bot.bucket :memes, limit: 3, time_span: 60, delay: 10
+```
+
+This will create a new rate limiting bucket that allows associated commands to be executed at most 3 times every 60 seconds, and with a hard limit of 10 seconds between each usage. Then, add a command for this bucket:
+
+```rb
+bot.command(:fug, bucket: :memes) do |event|
+  event.channel.send_file File.new(['rayquaza1.png', 'rayquaza2.png', 'rayquaza3.png'].sample)
+end
+```
+
+Note that the rate limits are per-user. If you want finer control over what's rate limited, or want to do rate limiting for events, use the [SimpleRateLimiter](http://www.rubydoc.info/gems/discordrb/Discordrb/Commands/SimpleRateLimiter) class:
+
+```rb
+rate_limiter = Discordrb::Commands::SimpleRateLimiter.new
+rate_limiter.bucket :example, delay: 5  # 5 seconds between each execution
+bot.message(containing: ['(╯°□°）╯︵ ┻━┻', '(ﾉಥ益ಥ）ﾉ﻿ ┻━┻', '(ノಠ益ಠ)ノ彡┻━┻']) do |event|
+  break if rate_limiter.rate_limited?(:example, event.channel)
+  event.respond '┬─┬ノ( º _ ºノ)'
+end
+```
+
+The [rate_limited?](http://www.rubydoc.info/gems/discordrb/Discordrb%2FCommands%2FRateLimiter%3Arate_limited%3F) method allows using anything that resolves to an ID (i. e. any data class or Integer) or a symbol as the thing to be rate limited.
+
 ## Command chain syntax
 
 The command chain syntax may be intimidating, but it's actually quite simple. I will demonstrate it using the three example commands `bold`, `italic`, and `user`, which make a message bold, make a message italic, and return the username that issued the command, respectively. The prefix for the examples will be `!`, and all other attributes will be left at the default (see above). I will designate the bot's replies with an arrow ->.
