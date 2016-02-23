@@ -16,17 +16,7 @@ As you can see, you instantiate `Discordrb::Commands::CommandBot` instead of `Di
 
 ### Attributes
 
-There's also a fourth argument, the bot attributes, which configure certain things about your bot. If you don't need to set any attributes, it can be omitted. Available attributes are:
-
-* `advanced_functionality`: Determines whether advanced functionality such as command chaining should be enabled. Default is `true`.
-* `help_command`: The name of the command that displays help for other command, or `nil` if no such command should be created. Default is `:help`.
-* `previous`: The character that, when used in a command chain, signifies the point where the previous message should be inserted. Default is `~`.
-* `chain_delimiter`: The character that separates single commands in a command chain. Default is `>`.
-* `chain_args_delim`: The character that separates chain arguments from the actual command chain. Default is `:`.
-* `sub_chain_start` and `sub_chain_end`: The characters that start and end a sub-chain. Defaults are `[` and `]`.
-* `quote_start` and `quote_end`: The characters that start and end a quote. The default for both is `'`.
-
-All attributes except for the first two have to be one and only one character, if not, strange things are going to happen.
+There's also a fourth argument, the bot attributes, which configure certain things about your bot. If you don't need to set any attributes, it can be omitted. See the [documentation](http://www.rubydoc.info/gems/discordrb/Discordrb%2FCommands%2FCommandBot%3Ainitialize) for information on the bot attributes.
 
 ## Defining commands
 
@@ -50,14 +40,7 @@ bot.command(:region, chain_usable: false, description: "Gets the region the serv
 end
 ```
 
-Attributes are passed as a hash to bot.command, after the name. The following attributes are available:
-
-* `permission_level`: The lowest permission level that can use this command. Default is `0`.
-* `chain_usable`: Whether or not this command can be used inside a command chain. If false, it can only be used on its own without anything preceding or following it. Default is `true`.
-* `help_available`: Whether this command should show up in the help command's command list. Default is `true`.
-* `description`: The description that the help command displays. Default is `nil`.
-* `usage`: The usage instructions that the help command displays. Default is `nil`.
-* `min_args` and `max_args`: The minimum and maximum number of arguments this command accepts. If the actual number is higher or lower, an error message and the usage instructions (if available) will be displayed. For `max_args` you can remove the limit by setting it to `-1`. Defaults are `0` and `-1`.
+Attributes are passed as a hash to bot.command, after the name. See the [documentation](http://www.rubydoc.info/gems/discordrb/Discordrb%2FCommands%2FCommandContainer%3Acommand) for available attributes.
 
 ## Permissions
 
