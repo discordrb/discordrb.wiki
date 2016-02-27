@@ -26,12 +26,12 @@ Delete role|[`Role#delete`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FR
 Edit role|*Any of the `attribute=` methods, for example [`Role#name=`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FRole%3Aname)*|[`update_role`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FAPI.update_role)
 Role info|[`Server#role`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FServer%3Arole)|None, this is handled over server info.
 Send typing|[`Channel#start_typing`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FChannel%3Astart_typing)|[`start_typing`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FAPI.start_typing)
-Ban user
-Ban list
-Create server
-Delete server
-Edit server
-Server info
-Kick user
-Unban user
-Voice Move
+Ban user|[`Server#ban`](http://www.rubydoc.info/github/meew0/discordrb/master/Discordrb%2FServer%3Aban)|[`ban_user`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FAPI.ban_user)
+Ban list|[`Server#bans`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FServer%3Abans)|[`bans`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FAPI.bans)
+Create server|[`Bot#create_server`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FBot%3Acreate_server)|[`create_server`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FAPI.create_server)
+Delete server|[`Server#delete`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FServer%3Adelete)|[`delete_server`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FAPI.delete_server)
+Edit server|*Any of the `attribute=` methods, for example [`Server#name=`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FServer%3Aname)*|[`update_server`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FAPI.update_server)
+Server info|[`Bot#server`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FBot%3Aserver)|None, server information is handled entirely over the WS.
+Kick user|[`Server#kick`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FServer%3Akick)|[`kick_user`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FAPI.kick_user)
+Unban user|[`Server#unban`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FServer%3Aunban)|[`unban_user`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FAPI.unban_user)
+Voice Move|[`Server#move`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FServer%3Amove)|[`move_user`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FAPI.move_user)
