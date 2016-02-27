@@ -14,3 +14,6 @@ end
 ```
 
 If you call this command using `!replace lemon meme I’m so glad that our lemon tree finally grew and sprouted fruitful lemony lemons.` the `text` parameter will be the array `["I’m", "so", "glad", "that", "our", "lemon", "tree", "finally", "grew", "and", "sprouted", "fruitful", "lemony", "lemons."]` and joining it will give the text back.
+
+## [`Channel#prune`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FChannel%3Aprune)
+Deleting N messages from a channel is a common operation for bots - common enough that it was abstracted into a method. Click on the header for its documentation.
