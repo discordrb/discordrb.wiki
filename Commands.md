@@ -62,6 +62,16 @@ bot.command(:fug, bucket: :memes) do |event|
 end
 ```
 
+You can also define a custom message for when a command gets rate limited using the `rate_limit_message` attribute:
+
+```rb
+bot.command(:fug, bucket: :memes, rate_limit_message: 'Calm down for %time% more seconds!') do |event|
+  event.channel.send_file File.new(['rayquaza1.png', 'rayquaza2.png', 'rayquaza3.png'].sample)
+end
+```
+
+As you may have guessed, `%time%` gets replaced with the remaining time in seconds until the command can be used again.
+
 Note that the rate limits are per-user. If you want finer control over what's rate limited, or want to do rate limiting for events, use the [SimpleRateLimiter](http://www.rubydoc.info/gems/discordrb/Discordrb/Commands/SimpleRateLimiter) class:
 
 ```rb
