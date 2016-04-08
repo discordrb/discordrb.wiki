@@ -9,10 +9,10 @@ Simply create a new object of the Discordrb::Bot class:
 ```ruby
 require 'discordrb'
 
-bot = Discordrb::Bot.new("email@example.com", "password")
+bot = Discordrb::Bot.new token: 'TOKEN HERE', application_id: 168123456789123456
 ```
 
-As you can see, the initializer requires the email of your Discord account and the password. That's all, now you can add some event handlers to your bot.
+The initializer requires a token and application ID. If you're unsure how to get a token, look [here](https://discordapp.com/developers/applications/me) - create an application (you don't need to set any redirect URIs), note down its ID for the `application_id` parameter, create a bot account for it and use that token. That's all for initialization, now you can start adding event handlers.
 
 ## Adding event handlers
 
