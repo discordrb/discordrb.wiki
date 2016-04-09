@@ -3,7 +3,9 @@
 Starting from version 1.5.0, discordrb supports sending audio data into a voice channel, which can for example be used to make music playing bots.
 
 ## Connection
-First of all, you need to connect to a voice channel. This is done using `bot.voice_connect(channel)`, where `channel` is a `Channel` object. (It will fail if the channel is not a voice channel.) The call returns a `VoiceBot` object which is used to do the actual sending; after connecting, the `VoiceBot` for the particular server can also be accessed using `bot.voice(server)`. You can connect to multiple voice channels by calling `voice_connect` multiple times, but note that you can't connect to two voice channels on the same server at once. For convenience, there's a `MessageEvent#voice` method which means that in message events and commands you can do `event.voice` to get the voice bot for the current server. This is the notation I'll be using in this tutorial, though remember that you can use `bot.voice(server)` with any server to get the same results on that server.
+First of all, you need to connect to a voice channel. This is done using `bot.voice_connect(channel)`, where `channel` is a `Channel` object. (It will fail if the channel is not a voice channel.) The call returns a `VoiceBot` object which is used to do the actual sending; after connecting, the `VoiceBot` for the particular server can also be accessed using `bot.voice(server)`.
+
+You can connect to multiple voice channels by calling `voice_connect` multiple times, but note that you can't connect to two voice channels on the same server at once. For convenience, there's a `MessageEvent#voice` method which means that in message events and commands you can do `event.voice` to get the voice bot for the current server. This is the notation I'll be using in this tutorial, though remember that you can use `bot.voice(server)` with any server to get the same results on that server.
 
 ## Playing
 You can play a file using `event.voice.play_file`:
