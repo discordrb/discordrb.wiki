@@ -3,13 +3,13 @@
 Starting from version 1.5.0, discordrb supports sending audio data into a voice channel, which can for example be used to make music playing bots.
 
 ## Connection
-First of all, you need to connect to a voice channel. This is done using `bot.voice_connect(channel)`, where `channel` is a `Channel` object. (It will fail if the channel is not a voice channel.) The call returns a `VoiceBot` object which is used to do the actual sending; after connecting, the `VoiceBot` can also be accessed using `bot.voice`.
+First of all, you need to connect to a voice channel. This is done using `bot.voice_connect(channel)`, where `channel` is a `Channel` object. (It will fail if the channel is not a voice channel.) The call returns a `VoiceBot` object which is used to do the actual sending; after connecting, the `VoiceBot` for the particular server can also be accessed using `bot.voice(server)`. You can connect to multiple voice channels by calling `voice_connect` multiple times, but note that you can't connect to two voice channels on the same server at once. For convenience, there's a `MessageEvent#voice` method which means that in message events and commands you can do `event.voice` to get the voice bot for the current server. This is the notation I'll be using in this tutorial, though remember that you can use `bot.voice(server)` with any server to get the same results on that server.
 
 ## Playing
-You can play a file using `bot.voice.play_file`:
+You can play a file using `event.voice.play_file`:
 
 ```rb
-bot.voice.play_file('/home/user/Music/file.mp3')
+event.voice.play_file('/home/user/Music/file.mp3')
 ```
 
 This call will block until the playback has finished, either by simply reaching the end of the file or by being prematurely interrupted due to something else being played. `play_file` will also allow URLs to be played (note that it will attempt to read the entire URL/file before starting playback, which may cause overhead for large files).
@@ -17,22 +17,22 @@ This call will block until the playback has finished, either by simply reaching 
 Another possibility is `play_io`, which plays from an arbitrary `IO` object:
 
 ```rb
-bot.voice.play_io(open('http://example.com/file.mp3'))
+event.voice.play_io(open('http://example.com/file.mp3'))
 ```
 
 Like `play_file` it will block until the playback has finished, either by failing to read any more data or by an EOF in the stream.
 
 ## Playback control
 
-`bot.voice.pause` and `bot.voice.continue` will pause and continue the playback, respectively. Note that these calls are not instant, but may have a delay of up to 0.1 seconds depending on timing. `bot.voice.stop_playing` will stop the playback completely with a possible delay of 0.02 seconds.
+`event.voice.pause` and `event.voice.continue` will pause and continue the playback, respectively. Note that these calls are not instant, but may have a delay of up to 0.1 seconds depending on timing. `event.voice.stop_playing` will stop the playback completely with a possible delay of 0.02 seconds.
 
 ## Volume
 
-`bot.voice.volume` can be set (only set) to an arbitrary float. The default is 1; 0 is completely silent, 2 is twice the volume as 1 and 0.5 is half the volume as 1. Note that this only applies to future playbacks - there's no way to control the volume of the current playback.
+`event.voice.volume` can be set (only set) to an arbitrary float. The default is 1; 0 is completely silent, 2 is twice the volume as 1 and 0.5 is half the volume as 1. Note that this only applies to future playbacks - there's no way to control the volume of the current playback.
 
 ## Play time
 
-The `bot.voice.stream_time` property returns the approximate current time (in seconds) for which the playback has been running. Due to the network latency adjustments, this isn't guaranteed to be continuous either - if you do two calls in rapid succession and there's a particularly bad network delay, the second call might return a value less than the first.
+The `event.voice.stream_time` property returns the approximate current time (in seconds) for which the playback has been running. Due to the network latency adjustments, this isn't guaranteed to be continuous either - if you do two calls in rapid succession and there's a particularly bad network delay, the second call might return a value less than the first.
 
 ## Troubleshooting
 
