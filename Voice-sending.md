@@ -42,3 +42,4 @@ Here's a number of things to check if you can successfully connect to a voice ch
  
  - Does the file/URL you're trying to play actually exist? Try `play_io` instead with an `open` call to test whether that might be the problem.
  - Old version of ffmpeg: for an unknown reason, old versions of ffmpeg (happened with 0.8.10, possibly later ones) cause playback to exit immediately. Updating it should fix it.
+ - 64-bit Ruby on Windows: the precompiled version of libopus is for 32 bit only, so unless you manually compile the source for 64-bit, you need to use 32-bit Ruby.
