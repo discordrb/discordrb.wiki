@@ -19,7 +19,7 @@ Below are several methods to do this.
 A bot init will look like the following:
 ```ruby
 require 'discordrb'
-bot = Discordrb::Bot.new token: configatron.token, application_id: 168123456789123456`
+bot = Discordrb::Bot.new token: configatron.token, application_id: 168123456789123456
 ```
 
 ## 2. [DotENV](https://github.com/bkeepers/dotenv)
