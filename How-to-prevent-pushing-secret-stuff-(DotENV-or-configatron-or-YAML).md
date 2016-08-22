@@ -12,6 +12,7 @@ There are 3 very easy ways to prevent pushing your token on accident. (Just pick
 
 A bot init will look like the following:
 ```
+require 'discordrb'
 bot = Discordrb::Bot.new token: configatron.token, application_id: 168123456789123456`
 ```
 
@@ -26,6 +27,8 @@ A bot init will look like the following:
 ```
 require 'dotenv'
 DotENV.load
+
+require 'discordrb'
 bot = Discordrb::Bot.new token: ENV['TOKEN'], application_id: 168123456789123456
 ```
 ## 3. YAML
@@ -43,5 +46,6 @@ A bot init will look like the following:
 require 'yaml'
 CONFIG = YAML.load_file('config.yaml')
 
+require 'discordrb'
 bot = Discordrb::Bot.new token: CONFIG['token'], application_id: 168123456789123456
 ```
