@@ -45,7 +45,7 @@ bot = Discordrb::Bot.new token: ENV['TOKEN'], application_id: 168123456789123456
 
 You should already have YAML parser; it is part of Ruby.
 
-* Create a file named `config.yaml` with the following content:
+* Create a file named `example.config.yaml` with the following content:
 ```yaml
 ---
 token: YOUR_TOKEN
