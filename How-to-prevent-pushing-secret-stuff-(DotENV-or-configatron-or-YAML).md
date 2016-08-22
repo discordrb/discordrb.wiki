@@ -1,6 +1,6 @@
 A lot of people don't know how to use `.gitignore` in combination with a config file.
 
-There are 2 very easy ways to prevent pushing your token on accident. (Just pick one of both, doesn't really matter)
+There are 3 very easy ways to prevent pushing your token on accident. (Just pick one of the three, doesn't really matter)
 
 ## 1. [Configatron](https://github.com/markbates/configatron): `A super cool, simple, and feature rich configuration system for Ruby apps.`
 
@@ -10,7 +10,10 @@ There are 2 very easy ways to prevent pushing your token on accident. (Just pick
 * Add `config.rb` to your so called `.gitignore` (This prevents git from tracking the file).
 * Add `require 'configatron'` on a new line in your main project.
 
-A bot init will look like the following: `bot = Discordrb::Bot.new token: configatron.token, application_id: 168123456789123456`
+A bot init will look like the following:
+```
+bot = Discordrb::Bot.new token: configatron.token, application_id: 168123456789123456`
+```
 
 ## 2. [DotENV](https://github.com/bkeepers/dotenv): `Loads environment variables from .env`.
 
@@ -19,4 +22,26 @@ A bot init will look like the following: `bot = Discordrb::Bot.new token: config
 * Edit `.env` and put your token with the following syntax in it: `TOKEN=27743773527`
 * Add `.env` to your so called `.gitignore` (This prevents git from tracking the file).
 
-A bot init will look like the following: `bot = Discordrb::Bot.new token: ENV['TOKEN'], application_id: 168123456789123456`
+A bot init will look like the following: 
+```
+require 'dotenv'
+DotENV.load
+bot = Discordrb::Bot.new token: ENV['TOKEN'], application_id: 168123456789123456
+```
+## 3. YAML
+
+* create a file named `example.config.yaml` with the following content:
+```
+---
+appid: YOUR_TOKEN
+```
+* copy `example.config.yaml` to `config.yaml` and insert your own token for `YOUR_TOKEN`
+* Add `config.yaml` to your so called `.gitignore` (This prevents git from tracking the file).
+
+A bot init will look like the following: 
+```
+require 'yaml'
+CONFIG = YAML.load_file('config.yaml')
+
+bot = Discordrb::Bot.new token: CONFIG['token'], application_id: 168123456789123456
+```
