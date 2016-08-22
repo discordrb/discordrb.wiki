@@ -33,7 +33,7 @@ bot = Discordrb::Bot.new token: ENV['TOKEN'], application_id: 168123456789123456
 * create a file named `example.config.yaml` with the following content:
 ```
 ---
-appid: YOUR_TOKEN
+token: YOUR_TOKEN
 ```
 * copy `example.config.yaml` to `config.yaml` and insert your own token for `YOUR_TOKEN`
 * Add `config.yaml` to your so called `.gitignore` (This prevents git from tracking the file).
