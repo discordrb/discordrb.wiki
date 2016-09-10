@@ -4,7 +4,7 @@ discordrb uses [RbNaCl](https://github.com/cryptosphere/rbnacl/) to encrypt voic
 
 ## Linux
 
-If you're on Linux, just install libsodium from your favourite package manager and it should work by itself.
+If you're on Linux, just install libsodium from your favourite package manager and it should work by itself. Note that, depending on your distribution, you may also need to install development headers.
 
 ## Windows
 
