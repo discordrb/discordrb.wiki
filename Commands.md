@@ -87,6 +87,8 @@ The [rate_limited?](http://www.rubydoc.info/gems/discordrb/Discordrb%2FCommands%
 
 ## Command chain syntax
 
+*Starting with version 2.0.0, this functionality needs to be manually enabled because it was confusing to most users who didn't need it. Simply enable `advanced_functionality: true` in your initializer line.*
+
 The command chain syntax may be intimidating, but it's actually quite simple. I will demonstrate it using the three example commands `bold`, `italic`, and `user`, which make a message bold, make a message italic, and return the username that issued the command, respectively. The prefix for the examples will be `!`, and all other attributes will be left at the default (see above). I will designate the bot's replies with an arrow ->.
 
 ### Simple command without arguments
