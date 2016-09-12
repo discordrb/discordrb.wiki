@@ -11,7 +11,7 @@ Below are several methods to do this.
 *A super cool, simple, and feature rich configuration system for Ruby apps.*
 
 * Add `gem 'configatron'` to your `Gemfile` and run `bundle install` or run `gem install configatron`.
-* Create a File called `example.config.rb` and put following content in it: `configatron.token = YOUR TOKEN`.
+* Create a File called `example.config.rb` and put following content in it: `configatron.token = 'YOUR TOKEN'`.
 * Copy `example.config.rb` to `config.rb` and write your token in `config.rb` but not in `example.config.rb`.
 * Add `config.rb` to your so called `.gitignore` (This prevents git from tracking the file).
 * Add `require 'configatron'` on a new line in your main project.
