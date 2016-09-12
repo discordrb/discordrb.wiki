@@ -19,6 +19,7 @@ Below are several methods to do this.
 A bot init will look like the following:
 ```ruby
 require 'discordrb'
+require_relative 'config.rb'
 bot = Discordrb::Bot.new token: configatron.token, application_id: 168123456789123456
 ```
 
