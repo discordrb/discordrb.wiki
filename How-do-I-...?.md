@@ -1,5 +1,3 @@
-# How do I ...?
-
 If you want to do something but are unsure where to get help on doing it, this is the page for you.
 
 First of all, make sure your problem is actually specific to discordrb and not Ruby in general. For many Ruby problems you can easily find advice on Google/StackOverflow. (It doesn't hurt to google *any* problem you might have - worst case you'll just find nothing.)
