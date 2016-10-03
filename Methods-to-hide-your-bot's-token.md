@@ -36,8 +36,8 @@ bot = Discordrb::Bot.new token: configatron.token, client_id: 168123456789123456
 
 A bot init will look like the following: 
 ```ruby
-require 'dotenv'
 require 'discordrb'
+require 'dotenv'
 
 Dotenv.load
 bot = Discordrb::Bot.new token: ENV['TOKEN'], client_id: 168123456789123456
