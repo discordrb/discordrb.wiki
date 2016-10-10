@@ -32,4 +32,4 @@ bot.include! Utilities
 bot.run
 ```
 
-`CommandContainer`s are also `EventContainer`s and thus can have events defined on them and are able to have other `EventContainer`s included in them. Note that the reverse does not work - you can't include a command container into an event container!
+It is possible to have a module that is both a command container and an event container, by simply extending both `CommandContainer` and `EventContainer` in your module. Note that the `extend Discordrb::Commands::CommandContainer` must come *after* the `extend Discordrb::EventContainer`!
