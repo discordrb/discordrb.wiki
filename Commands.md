@@ -78,7 +78,7 @@ Note that the rate limits are per-user. If you want finer control over what's ra
 rate_limiter = Discordrb::Commands::SimpleRateLimiter.new
 rate_limiter.bucket :example, delay: 5  # 5 seconds between each execution
 bot.message(containing: ['(╯°□°）╯︵ ┻━┻', '(ﾉಥ益ಥ）ﾉ﻿ ┻━┻', '(ノಠ益ಠ)ノ彡┻━┻']) do |event|
-  break if rate_limiter.rate_limited?(:example, event.channel)
+  next if rate_limiter.rate_limited?(:example, event.channel)
   event.respond '┬─┬ノ( º _ ºノ)'
 end
 ```
