@@ -9,7 +9,7 @@ You create a command bot almost the same way as a regular bot:
 ```ruby
 require 'discordrb'
 
-bot = Discordrb::Commands::CommandBot.new token: '<token here>', application_id: 168123456789123456, prefix: '!'
+bot = Discordrb::Commands::CommandBot.new token: '<token here>', client_id: 168123456789123456, prefix: '!'
 ```
 
 As you can see, you instantiate `Discordrb::Commands::CommandBot` instead of `Discordrb::Bot`. Also, there's a third argument: the prefix, which is the string that has to be in front of a message for discordrb to recognize it as a command. 
