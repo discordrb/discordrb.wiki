@@ -35,7 +35,7 @@ This is a simple command that generates a random number between two other number
 Commands can also have attributes:
 
 ```ruby
-bot.command(:region, chain_usable: false, description: "Gets the region the server is stationed in.", permission_level: 1) do
+bot.command(:region, chain_usable: false, description: "Gets the region the server is stationed in.", permission_level: 1) do |event|
   event.server.region
 end
 ```
