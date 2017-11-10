@@ -9,10 +9,10 @@ Simply create a new object of the Discordrb::Bot class:
 ```ruby
 require 'discordrb'
 
-bot = Discordrb::Bot.new token: 'TOKEN HERE', client_id: 168123456789123456
+bot = Discordrb::Bot.new token: 'TOKEN HERE'
 ```
 
-The initializer requires a token and application ID. If you're unsure how to get a token, look [here](https://discordapp.com/developers/applications/me) - create an application (you don't need to set any redirect URIs), note down its ID for the `application_id` parameter, create a bot account for it and use that token. That's all for initialization, now you can start adding event handlers.
+The initializer requires a token. If you're unsure how to get a token, look [here](https://discordapp.com/developers/applications/me) - create an application (you don't need to set any redirect URIs), create a bot account for it and use that token. That's all for initialization, now you can start adding event handlers.
 
 ## Adding event handlers
 
