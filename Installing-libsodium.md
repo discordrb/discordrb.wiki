@@ -1,6 +1,8 @@
 # Installing libsodium
 
-discordrb uses [RbNaCl](https://github.com/cryptosphere/rbnacl/) to encrypt voice communication, which uses [libsodium](https://github.com/jedisct1/libsodium) internally. RbNaCl is automatically installed together with discordrb, but libsodium will have to be installed separately. If you're not interested in voice support, you don't need to care about all of this, just use discordrb as normal and ignore the warning message at the top.
+discordrb uses [RbNaCl](https://github.com/cryptosphere/rbnacl/) to encrypt voice communication, which uses [libsodium](https://github.com/jedisct1/libsodium) internally. RbNaCl is automatically installed together with discordrb, but libsodium will have to be installed separately. If you're not interested in voice support, it's two line of output you can ignore, don't worry about it!
+
+Alternatively, you can [create a `DISCORDRB_NONACL` environment variable](https://github.com/meew0/discordrb/blob/master/lib/discordrb/voice/network.rb#L10-L21) with any value to suppress the message.
 
 ## Linux
 
