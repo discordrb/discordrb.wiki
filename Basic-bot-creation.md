@@ -1,5 +1,3 @@
-# Basic bot creation
-
 Creating a bot is amazingly simple. There are three steps to it; creating the bot object, adding event handlers and running the bot.
 
 ## Creating the bot object
