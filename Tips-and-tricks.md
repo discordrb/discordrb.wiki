@@ -1,5 +1,3 @@
-# Tips and tricks
-
 This page contains various lesser known features of discordrb (and Ruby) that may be useful when writing bots.
 
 ## [`Channel#prune`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FChannel%3Aprune)
