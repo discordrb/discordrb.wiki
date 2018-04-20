@@ -1,5 +1,3 @@
-# Data classes
-
 These are the classes discordrb uses to represent Discord objects:
 
 - [User](http://www.rubydoc.info/gems/discordrb/Discordrb/User)
