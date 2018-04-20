@@ -1,5 +1,3 @@
-# Voice sending
-
 Starting from version 1.5.0, discordrb supports sending audio data into a voice channel, which can for example be used to make music playing bots.
 
 ## Connection
