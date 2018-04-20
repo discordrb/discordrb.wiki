@@ -1,5 +1,3 @@
-# Commands
-
 discordrb has a system specifically to create bots that use commands. It provides advanced functionality such as command chaining, command nesting, and permissions.
 
 ## Creating a command bot
