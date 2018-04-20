@@ -1,5 +1,3 @@
-# Containers
-
 Starting with release 1.7.0, discordrb allows you to make bots highly modular using container modules. These are modules that extend the [`EventContainer`](http://www.rubydoc.info/gems/discordrb/Discordrb/EventContainer) or [`CommandContainer`](http://www.rubydoc.info/gems/discordrb/Discordrb/Commands/CommandContainer) modules - Bot classes extend them by default. The powerful feature is that a container can be included into another container, which copies over all events (or commands) from the included container into the including container. See this example:
 
 ```rb
