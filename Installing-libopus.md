@@ -1,5 +1,3 @@
-# Installing libopus
-
 Discord uses the Opus codec for compressing audio data, so if your voice bot plays files that need to be transcoded (i. e. any file format that's not DCA), you'll need to install libopus to do that transcoding.
 
 ## Linux
