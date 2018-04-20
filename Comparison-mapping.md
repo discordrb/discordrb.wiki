@@ -1,4 +1,3 @@
-# Comparison mapping
 This page shows which parts of the [API comparison](https://discordapi.com/unofficial/comparison.html) (or the Discord feature set in general) correspond to what methods. For REST features, the `API` method is linked too, in case you want to perform requests manually.
 
 ## REST
