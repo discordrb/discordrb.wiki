@@ -22,7 +22,7 @@ require 'discordrb'
 require 'configatron'
 require_relative 'config.rb'
 
-bot = Discordrb::Bot.new token: configatron.token, client_id: 168123456789123456
+bot = Discordrb::Bot.new token: configatron.token
 ```
 
 ## 2. [DotENV](https://github.com/bkeepers/dotenv)
@@ -31,16 +31,18 @@ bot = Discordrb::Bot.new token: configatron.token, client_id: 168123456789123456
 
 * Add `gem 'dotenv'` to your `Gemfile` and run `bundle install` or run `gem install dotenv`
 * Create a File called `.env`
-* Edit `.env` and put your token with the following syntax in it: `TOKEN = YOUR_TOKEN`
+* Edit `.env` and put your token with the following syntax in it: `TOKEN=YOUR_TOKEN` (no spaces)
 * Add `.env` to your `.gitignore` file (This prevents git from tracking the file).
 
 A bot init will look like the following: 
 ```ruby
 require 'discordrb'
-require 'dotenv'
+require 'dotenv/load'
+# or
+# require 'dotenv'
+# Dotenv.load
 
-Dotenv.load
-bot = Discordrb::Bot.new token: ENV['TOKEN'], client_id: 168123456789123456
+bot = Discordrb::Bot.new token: ENV['TOKEN']
 ```
 ## 3. [YAML](http://yaml.org/)
 
@@ -62,5 +64,5 @@ require 'discordrb'
 require 'yaml'
 
 CONFIG = YAML.load_file('config.yaml')
-bot = Discordrb::Bot.new token: CONFIG['token'], client_id: 168123456789123456
+bot = Discordrb::Bot.new token: CONFIG['token']
 ```
