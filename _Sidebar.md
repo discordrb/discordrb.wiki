@@ -8,6 +8,7 @@
 - [Voice sending](https://github.com/meew0/discordrb/wiki/Voice-sending)
   - [Installing libopus](https://github.com/meew0/discordrb/wiki/Installing-libopus)
   - [Installing libsodium](https://github.com/meew0/discordrb/wiki/Installing-libsodium)
+- [API Wrapper](https://github.com/meew0/discordrb/wiki/API-Wrapper)
 - [Examples](https://github.com/meew0/discordrb/tree/master/examples)
 
 # References
