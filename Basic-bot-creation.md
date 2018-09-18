@@ -2,7 +2,7 @@ Creating a bot is amazingly simple. There are three steps to it; creating the bo
 
 ## Creating the bot object
 
-Simply create a new object of the Discordrb::Bot class:
+Simply create a new object of the `Discordrb::Bot` class:
 
 ```ruby
 require 'discordrb'
@@ -10,7 +10,7 @@ require 'discordrb'
 bot = Discordrb::Bot.new token: 'TOKEN HERE'
 ```
 
-The initializer requires a token. If you're unsure how to get a token, look [here](https://discordapp.com/developers/applications/me) - create an application (you don't need to set any redirect URIs), create a bot account for it and use that token. That's all for initialization, now you can start adding event handlers.
+The initializer requires a token. If you're unsure how to get a token, look [here](https://discordapp.com/developers/applications/) - create an application (you don't need to set any redirect URIs), create a bot account for it and use that token. That's all for initialization, now you can start adding event handlers.
 
 ## Adding event handlers
 
@@ -30,10 +30,11 @@ Events and filter attributes are explained in more detail [here](Events).
 bot.run
 ```
 
-Note that `bot.run` runs synchronously by default, blocking all further execution. If you need to do stuff after starting the bot (such as listening to external events) run `bot.run` asynchronously using the `:async` parameter:
+Note that `bot.run` runs synchronously by default, blocking all further execution. If you need to do stuff after starting the bot (such as listening to external events) run `bot.run` by passing `true` to the `background` argument.
 
 ```ruby
-bot.run :async
+# Run the bot in another thread in the background:
+bot.run(true)
 
 loop do
   # looped code goes here:
@@ -42,13 +43,16 @@ loop do
 end
 ```
 
-If the code you want to execute runs for a finite amount of time, run `bot.sync` afterwards so the script execution doesn't end prematurely:
+If the code you want to execute runs for a finite amount of time, run `bot.join` afterwards so the script execution doesn't end prematurely:
 
 ```ruby
-bot.run :async
+# Run the bot in another thread in the background:
+bot.run(true)
 
 bot.send_message(channel_id, 'Bot is now active!')
-bot.sync
+
+# Join the bot's thread back with the main thread:
+bot.join
 ```
 
 That's it! You made a bot using discordrb.
