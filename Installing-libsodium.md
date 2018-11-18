@@ -12,7 +12,7 @@ On Windows, follow these steps:
 
 1. Download the latest `libsodium-X.Y.Z-msvc.zip` from [here](https://download.libsodium.org/libsodium/releases/).
 2. From the downloaded zip file, extract the `Win32/Release/v120/dynamic/libsodium.dll` file to somewhere.
-3. In your bot script, **before including discordrb**, set the global constant `RBNACL_LIBSODIUM_GEM_LIB_PATH` to the path where you extracted the file:
+3. Copy `libsodium.dll` to `C:\Windows\System32`.
 
 ```rb
 ::RBNACL_LIBSODIUM_GEM_LIB_PATH = "E:/libsodium.dll"
