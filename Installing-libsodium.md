@@ -14,13 +14,6 @@ On Windows, follow these steps:
 2. From the downloaded zip file, extract the `Win32/Release/v120/dynamic/libsodium.dll` file to somewhere.
 3. Copy `libsodium.dll` to `C:\Windows\System32`.
 
-```rb
-::RBNACL_LIBSODIUM_GEM_LIB_PATH = "E:/libsodium.dll"
-require 'discordrb'
-
-# use discordrb as normal
-```
-
 ## Mac
 ### Install Homebrew (if you don't already have it)
 ```bash
