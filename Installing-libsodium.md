@@ -12,7 +12,9 @@ On Windows, follow these steps:
 
 1. Download the latest `libsodium-X.Y.Z-msvc.zip` from [here](https://download.libsodium.org/libsodium/releases/).
 2. From the downloaded zip file, extract the `Win32/Release/v120/dynamic/libsodium.dll` file to somewhere.
-3. Copy `libsodium.dll` to `C:\Windows\System32`.
+3. Copy `libsodium.dll` to `C:\Windows\System32\sodium.dll`.
+
+You can also read about process of installation [here](https://github.com/crypto-rb/rbnacl/wiki/Installing-libsodium#windows).
 
 ## Mac
 ### Install Homebrew (if you don't already have it)
