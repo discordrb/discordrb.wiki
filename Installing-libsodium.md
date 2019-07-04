@@ -16,7 +16,7 @@ On Windows, follow these steps:
 
 You can also read about process of installation [here](https://github.com/crypto-rb/rbnacl/wiki/Installing-libsodium#windows).
 
-If you are experiencing troubles on Win10 x64, it may be worth trying to put copying same file to `C:\Windows\SysWOW64\sodium.dll`.
+If you are experiencing troubles on Win10 x64, it may be worth trying to copy library to `C:\Windows\SysWOW64\sodium.dll` instead.
 
 ## Mac
 ### Install Homebrew (if you don't already have it)
