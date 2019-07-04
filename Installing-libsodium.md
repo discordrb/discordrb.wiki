@@ -13,10 +13,9 @@ On Windows, follow these steps:
 1. Download the latest `libsodium-X.Y.Z-msvc.zip` from [here](https://download.libsodium.org/libsodium/releases/).
 2. From the downloaded zip file, extract the `Win32/Release/v120/dynamic/libsodium.dll` file to somewhere.
 3. Copy `libsodium.dll` to `C:\Windows\System32\sodium.dll`.
+If you are using x86 version of Ruby on Win10 x64, you should copy library to `C:\Windows\SysWOW64\sodium.dll` instead.
 
 You can also read about process of installation [here](https://github.com/crypto-rb/rbnacl/wiki/Installing-libsodium#windows).
-
-If you are experiencing troubles on Win10 x64, it may be worth trying to copy library to `C:\Windows\SysWOW64\sodium.dll` instead.
 
 ## Mac
 ### Install Homebrew (if you don't already have it)
