@@ -6,9 +6,7 @@ You should be able to simply use the libopus binaries provided by your distro's 
 
 ## Windows
 
-The installation is a little bit more complicated on Windows, but it should be manageable. First, go to [the official Opus downloads page](https://www.opus-codec.org/downloads/) and download the latest Windows binaries (not the source) of **opusfile**. In the downloaded zip file you should find a file called `libopus-0.dll`. Copy that to any folder Ruby can find it in, for example the folder where you run your bot from, and rename it to `opus.dll`.
-
-If you are experiencing troubles on Win10 x64, it may be worth trying to copy library to `C:\Windows\SysWOW64\opus.dll`.
+The installation is a little bit more complicated on Windows, but it should be manageable. Go to [the official Opus downloads page](https://www.opus-codec.org/downloads/) and download the latest Windows binaries (not the source) of **opusfile**. In the downloaded zip file you should find a file called `libopus-0.dll`. Copy that to any folder Ruby can find it in (for example the folder where you run your bot from, and rename it to `opus.dll`). If you are using x86 version of Ruby on Win10 x64, you should copy library to `C:\Windows\SysWOW64\opus.dll` instead.
 
 ## Mac 
 
