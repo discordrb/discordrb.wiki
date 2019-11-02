@@ -41,4 +41,4 @@ Here's a number of things to check if you can successfully connect to a voice ch
  - Does the file/URL you're trying to play actually exist? Try `play_io` instead with an `open` call to test whether that might be the problem.
  - Old version of ffmpeg: for an unknown reason, old versions of ffmpeg (happened with 0.8.10, possibly later ones) cause playback to exit immediately. Updating it should fix it.
  - 64-bit Ruby on Windows: the precompiled version of libopus is for 32 bit only, so unless you manually compile the source for 64-bit, you need to use 32-bit Ruby.
- - If you're running your bot on c9.io, there may be some issues with the ports, causing voice not to work at all. Nobody has found a solution yet; if you have, please report it [here](https://github.com/meew0/discordrb/issues/38).
+ - If you're running your bot on c9.io, there may be some issues with the ports, causing voice not to work at all. Nobody has found a solution yet; if you have, please report it [here](https://github.com/discordrb/discordrb/issues/38).
