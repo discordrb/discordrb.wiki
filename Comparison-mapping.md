@@ -25,7 +25,7 @@ Delete role|[`Role#delete`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FR
 Edit role|*Any of the `attribute=` methods, for example [`Role#name=`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FRole%3Aname)*|[`update_role`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FAPI.update_role)
 Role info|[`Server#role`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FServer%3Arole)|None, this is handled over server info.
 Send typing|[`Channel#start_typing`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FChannel%3Astart_typing)|[`start_typing`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FAPI.start_typing)
-Ban user|[`Server#ban`](http://www.rubydoc.info/github/discordrb/discordrb/master/Discordrb%2FServer%3Aban)|[`ban_user`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FAPI.ban_user)
+Ban user|[`Server#ban`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FServer%3Aban)|[`ban_user`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FAPI.ban_user)
 Ban list|[`Server#bans`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FServer%3Abans)|[`bans`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FAPI.bans)
 Create server|[`Bot#create_server`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FBot%3Acreate_server)|[`create_server`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FAPI.create_server)
 Delete server|[`Server#delete`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FServer%3Adelete)|[`delete_server`](http://www.rubydoc.info/gems/discordrb/Discordrb%2FAPI.delete_server)
