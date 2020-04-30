@@ -55,4 +55,18 @@ bot.send_message(channel_id, 'Bot is now active!')
 bot.join
 ```
 
+# Gracefully shutting down
+
+When your Bot is done, call `bot.stop`. This will gracefully disconnect the bot. Otherwise the bot will appear to remain connected until the connection times out.
+
+You can gracefully shutdown when your bot is killed by `ctrl-c` by rescuing [Interrupt](https://ruby-doc.org/core/Interrupt.html).
+
+```ruby
+begin
+  bot.run
+rescue Interrupt
+  bot.stop
+end
+```
+
 That's it! You made a bot using discordrb.
