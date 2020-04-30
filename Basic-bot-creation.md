@@ -55,7 +55,7 @@ bot.send_message(channel_id, 'Bot is now active!')
 bot.join
 ```
 
-# Gracefully shutting down
+## Shutting down your bot
 
 When your Bot is done, call `bot.stop`. This will gracefully disconnect the bot. Otherwise the bot will appear to remain connected until the connection times out.
 
