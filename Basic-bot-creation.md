@@ -57,16 +57,11 @@ bot.join
 
 ## Shutting down your bot
 
-When your Bot is done, call `bot.stop`. This will gracefully disconnect the bot. Otherwise the bot will appear to remain connected until the connection times out.
-
-You can gracefully shutdown when your bot is killed by `ctrl-c` by rescuing [Interrupt](https://ruby-doc.org/core/Interrupt.html).
+If your bot exits, it will appear to remain connected until the connection times out. To avoid this, call `bot.stop`. This will gracefully disconnect the bot. Calling it inside [`at_exit`](https://ruby-doc.org/core/Kernel.html#method-i-at_exit) means your bot will always gracefully disconnect.
 
 ```ruby
-begin
-  bot.run
-rescue Interrupt
-  bot.stop
-end
+at_exit { bot.stop }
+bot.run
 ```
 
 That's it! You made a bot using discordrb.
