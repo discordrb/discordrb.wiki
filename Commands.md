@@ -14,7 +14,7 @@ As you can see, you instantiate `Discordrb::Commands::CommandBot` instead of `Di
 
 ### Attributes
 
-There are further attributes available in the initializer that set some behaviours specific to command bots. See the [documentation](http://www.rubydoc.info/gems/discordrb/Discordrb%2FCommands%2FCommandBot%3Ainitialize) for information on those.
+There are further attributes available in the initializer that set some behaviours specific to command bots. See the [documentation](https://drb.shardlab.dev/main/Discordrb/Commands/CommandBot.html#initialize-instance_method) for information on those.
 
 ## Defining commands
 
@@ -38,7 +38,7 @@ bot.command(:region, chain_usable: false, description: "Gets the region the serv
 end
 ```
 
-Attributes are passed as a hash to bot.command, after the name. See the [documentation](http://www.rubydoc.info/gems/discordrb/Discordrb%2FCommands%2FCommandContainer%3Acommand) for available attributes.
+Attributes are passed as a hash to bot.command, after the name. See the [documentation](https://drb.shardlab.dev/main/Discordrb/Commands/CommandContainer.html#command-instance_method) for available attributes.
 
 ## Permissions
 
@@ -46,7 +46,7 @@ You can set commands to only be usable by people with a certain permission level
 
 ## Rate limiting
 
-You can easily make commands only be usable every N seconds, or only K times every M seconds, using built-in rate limiting functionality. First, define a [Bucket](http://www.rubydoc.info/gems/discordrb/Discordrb/Commands/Bucket) using the [bucket](http://www.rubydoc.info/gems/discordrb/Discordrb%2FCommands%2FRateLimiter%3Abucket) method:
+You can easily make commands only be usable every N seconds, or only K times every M seconds, using built-in rate limiting functionality. First, define a [Bucket](https://drb.shardlab.dev/main/Discordrb/Commands/Bucket.html) using the [bucket](https://drb.shardlab.dev/main/Discordrb/Commands/RateLimiter.html#bucket-instance_method) method:
 
 ```rb
 bot.bucket :memes, limit: 3, time_span: 60, delay: 10
@@ -70,7 +70,7 @@ end
 
 As you may have guessed, `%time%` gets replaced with the remaining time in seconds until the command can be used again.
 
-Note that the rate limits are per-user. If you want finer control over what's rate limited, or want to do rate limiting for events, use the [SimpleRateLimiter](http://www.rubydoc.info/gems/discordrb/Discordrb/Commands/SimpleRateLimiter) class:
+Note that the rate limits are per-user. If you want finer control over what's rate limited, or want to do rate limiting for events, use the [SimpleRateLimiter](https://drb.shardlab.dev/main/Discordrb/Commands/SimpleRateLimiter.html) class:
 
 ```rb
 rate_limiter = Discordrb::Commands::SimpleRateLimiter.new
@@ -81,7 +81,7 @@ bot.message(containing: ['(╯°□°）╯︵ ┻━┻', '(ﾉಥ益ಥ）ﾉ�
 end
 ```
 
-The [rate_limited?](http://www.rubydoc.info/gems/discordrb/Discordrb%2FCommands%2FRateLimiter%3Arate_limited%3F) method allows using anything that resolves to an ID (i. e. any data class or Integer) or a symbol as the thing to be rate limited.
+The [rate_limited?](https://drb.shardlab.dev/main/Discordrb/Commands/RateLimiter.html#rate_limited%3F-instance_method) method allows using anything that resolves to an ID (i. e. any data class or Integer) or a symbol as the thing to be rate limited.
 
 ## `*args` in a command specification
 Ruby allows you to use the splat operator (`*`) before a parameter in a block to greedily grab all arguments that aren't already covered by others. This is useful when making a command that takes a text as an argument that might also contain spaces, but you don't want to have to use quotes:
